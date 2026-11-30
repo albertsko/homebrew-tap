@@ -4,23 +4,18 @@ Homebrew formulas for projects by [albertsko](https://github.com/albertsko).
 
 | Formula | Project |
 | ------- | ------- |
-| `sbxr`  | [albertsko/sbxr](https://github.com/albertsko/sbxr): run OCI images as microVMs |
+| `sbxr`  | [albertsko/sbxr](https://github.com/albertsko/sbxr): run untrusted Docker workloads in isolated libkrun VMs |
 
 ## Install
+
+`sbxr` requires macOS on Apple Silicon (arm64).
 
 ```sh
 brew install albertsko/tap/sbxr
 ```
 
-Homebrew 7.0.13 and later (tested) trust only the formula that a fully qualified install names, so no `brew trust` step is needed.
+Homebrew 7.0.13 and later (tested) trust only the formula that a fully qualified install names, so no `brew trust` step is needed. Then follow the [sbxr quickstart](https://github.com/albertsko/sbxr/blob/HEAD/docs/quickstart.md).
 
-## Update `sbxr` after a release
+## How `sbxr` updates reach this tap
 
-The formula installs the prebuilt `sbxr_darwin_arm64.tar.gz` release archive and signs it during install, so it has no bottles. After the `sbxr` release `vX.Y.Z` is published, set the URL and checksum, then commit and push:
-
-```sh
-v=X.Y.Z
-sha=$(curl -fsSL "https://github.com/albertsko/sbxr/releases/download/v$v/checksums.txt" | awk '$2 == "sbxr_darwin_arm64.tar.gz" {print $1}')
-sed -i '' -e "s|/download/v[^/]*/|/download/v$v/|" -e "s|^  sha256 \".*\"|  sha256 \"$sha\"|" Formula/sbxr.rb
-git commit -am "chore: update sbxr to $v" && git push
-```
+The sbxr release workflow publishes `Formula/sbxr.rb` from the approved release candidate. The formula installs the released `sbxr` archive unchanged: it does not rebuild or re-sign anything, and it has no bottles. Make formula changes in the [sbxr repository](https://github.com/albertsko/sbxr), not in this tap.

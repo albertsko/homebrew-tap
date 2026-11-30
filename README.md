@@ -2,8 +2,8 @@
 
 Homebrew formulas for projects by [albertsko](https://github.com/albertsko).
 
-| Formula | Project |
-| ------- | ------- |
+| Formula | Project                                                                                                     |
+| ------- | ----------------------------------------------------------------------------------------------------------- |
 | `sbxr`  | [albertsko/sbxr](https://github.com/albertsko/sbxr): run untrusted Docker workloads in isolated libkrun VMs |
 
 ## Install

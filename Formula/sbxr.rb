@@ -1,9 +1,9 @@
 class Sbxr < Formula
   desc "Run untrusted Docker workloads in isolated libkrun VMs"
   homepage "https://github.com/albertsko/sbxr"
-  version "0.1.1"
-  url "https://github.com/albertsko/sbxr/releases/download/v0.1.1/sbxr_0.1.1_darwin_arm64.tar.gz"
-  sha256 "f967a27283138eb73ce4f24cb8418aaeb0ccd4db161b18fabddee11adda097e6"
+  version "0.1.2"
+  url "https://github.com/albertsko/sbxr/releases/download/v0.1.2/sbxr_0.1.2_darwin_arm64.tar.gz"
+  sha256 "7ae2add81d2d8ec641452b8ffb6c24a7c24173e0337fb47d634465b903179536"
   depends_on :macos
   depends_on arch: :arm
 
